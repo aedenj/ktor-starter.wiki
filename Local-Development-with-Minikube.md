@@ -76,7 +76,21 @@ ingress-nginx-admission-create-lh7ff        0/1     Completed   0          44s
 ingress-nginx-admission-patch-v47rs         0/1     Completed   1          44s
 ingress-nginx-controller-7c6974c4d8-s6hnv   1/1     Running     0          44s
 ```
+#### Using Ingress for Dashboard Access
 
+The most common way to access the dashboard is by running the command `minikube dashboard`. However we can setup an ingress controller to have a consistent and short hostname. In a terminal
+
+1. Run `cd ~/projects/ktor-starter/infra`
+
+2. Run `terraform apply -auto-approve`
+
+3. Next, add a hostname
+
+```
+sudo bash -c 'echo "127.0.0.1 dashboard.minikube" >> /etc/hosts'
+```
+
+4. Lastly, browse to http://dashboard.minikube and et voilà!
 
 #### Deploy the Service
 
@@ -89,4 +103,13 @@ sudo bash -c 'echo "127.0.0.1 ktor-starter-app.minikube" >> /etc/hosts'
 
 
 
+
+## Cleaning Up
+
+If you'd like to purge everything run,
+
+```
+minikube stop
+minikube delete --all --purge
+```
 
