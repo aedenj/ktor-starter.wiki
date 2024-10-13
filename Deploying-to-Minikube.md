@@ -33,7 +33,7 @@ brew install terraform
 
 Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a `docker0` interface on the host. This interface is actually within the virtual machine. 
 
-1. Run `minikube start --memory=8192  --kubernetes-version=latest --alsologtostderr --driver=docker --container-runtime=docker`. 
+1. Run `minikube start --memory=4096  --kubernetes-version=latest --alsologtostderr --driver=docker --container-runtime=docker`. 
 
 
 2. Next let's verify the cluster status by running `minikube status`. If everything went well you should see output similar to,
@@ -55,9 +55,12 @@ Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/deskt
     ```
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
+
+
+
 #### Setting Up Ingress
 
-We'll set up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/) with ngnix which will allow is to access services from the host, outside Minikube, by providing hostnames. If we don't setup the ingress, we need to run the `minikube service` command for each service we want to externally access.  
+We'll set up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/) with ngnix which will allow is to access services from the host, outside Minikube, by providing hostnames and running only `minikube tunnel`. If we don't setup the ingress, we need to run the `minikube service` command for each service we want to externally access. And that's a little cumbersome, but a tradeoff I've decided to make. 
 
 1. Run `minikube addons enable ingress`. Let the command run for about thirty and then check the status of the setup by running `kubectl get pods -n ingress-nginx`. On completion you should see output like this,
 
@@ -68,4 +71,19 @@ ingress-nginx-admission-patch-v47rs         0/1     Completed   1          44s
 ingress-nginx-controller-7c6974c4d8-s6hnv   1/1     Running     0          44s
 ```
 
-I wrote this how-to on MacOS using the docker driver. Consequently, due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine, which means the Minikube IP is not visible 
+I wrote this how-to on MacOS using the docker driver. Consequently, due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine, which means the Minikube IP is not visible to the host. There are other setups one can explore
+
+
+
+#### Deploy the Service
+
+
+2. Append the hostname of the service to the `/etc/hosts` file by running,
+
+```
+sudo bash -c 'echo "127.0.0.1 ktor-starter-app.minikube" >> /etc/hosts'
+```
+
+
+
+
