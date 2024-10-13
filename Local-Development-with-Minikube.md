@@ -52,6 +52,13 @@ Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/deskt
     ▪ Using image k8s.gcr.io/metrics-server/metrics-server:v0.4.2
     🌟  The 'metrics-server' addon is enabled
     ```
+
+4. Last, we'll setup the Minikube dashboard, which is a useful UI for checking in on everything Minikube. Run `minikube addons enable dashboard`. On completion you should see output like this,
+
+    ```
+    🌟  The 'dashboard' addon is enabled
+    ```
+
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
 
