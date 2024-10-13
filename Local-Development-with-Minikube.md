@@ -32,7 +32,7 @@ brew install terraform
 
 Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a `docker0` interface on the host. This interface is actually within the virtual machine. 
 
-1. Run `minikube start --memory=4096  --kubernetes-version=latest --alsologtostderr --driver=docker --container-runtime=docker`. 
+1. Run `minikube start --kubernetes-version=latest --memory=4096 --driver=docker --container-runtime=docker --alsologtostderr`. 
 
 
 2. Next let's verify the cluster status by running `minikube status`. If everything went well you should see output similar to,
