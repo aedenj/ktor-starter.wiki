@@ -80,19 +80,21 @@ ingress-nginx-controller-7c6974c4d8-s6hnv   1/1     Running     0          44s
 
 The most common way to access the dashboard is by running the command `minikube dashboard`. However we can setup an ingress controller to have a consistent and short hostname. In a terminal
 
-1. Run `cd ~/projects/ktor-starter/infra`
+1. From the project root run `terraform -chdir=infra apply -auto-approve`
 
-2. Run `terraform apply -auto-approve`
-
-3. Next, add a hostname
+2. Next, add a hostname
 
 ```
 sudo bash -c 'echo "127.0.0.1 dashboard.minikube" >> /etc/hosts'
 ```
 
-4. Lastly, browse to http://dashboard.minikube and et voilà!
+3. Lastly, browse to http://dashboard.minikube and et voilà!
 
 #### Deploy the Service
+
+And finally, what we've all been waiting for. Let's see our service in action on Minikube.
+
+1. From the project root run `terraform -chdir=app/deploy apply -auto-approve`
 
 
 2. Append the hostname of the service to the `/etc/hosts` file by running,
@@ -101,7 +103,7 @@ sudo bash -c 'echo "127.0.0.1 dashboard.minikube" >> /etc/hosts'
 sudo bash -c 'echo "127.0.0.1 ktor-starter-app.minikube" >> /etc/hosts'
 ```
 
-
+3. Lastly, browse to http://ktor-starter-app.minikube and et voilà! You should see "Hello, world!"
 
 
 ## Cleaning Up
