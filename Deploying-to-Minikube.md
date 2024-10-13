@@ -1,8 +1,7 @@
 In this how-to we'll deploy starter application on Minikube. Furthermore this setup is useful as an all around playground for understanding, developing and operating micro-services against Kubernetes. 
 
 ## Pre-requisites
-This setup was developed on Apple Silicon running **Sonoma 14.4.1**. As a results some steps may be different if you're running on an Intel Mac still.
-
+This setup was developed on Apple Silicon running **MacOs Sonoma 14.4.1** using the docker driver. This choice brings limitations because on [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine, which means the Minikube IP is not visible to the host. Because I prefer convenient hostnames for accessing services via Ingress this requires running `minikube tunnel` and modifying the `/etc/hosts` file. Well'll see this in action below. There are other setups one can explore that eliminate this, but I have yet to do that. 
 
 #### Resources
 For Minikube itself we'll need,
@@ -56,13 +55,13 @@ Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/deskt
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
 
-
-
 #### Setting Up Ingress
 
 We'll set up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/) with ngnix which will allow is to access services from the host, outside Minikube, by providing hostnames and running only `minikube tunnel`. If we don't setup the ingress, we need to run the `minikube service` command for each service we want to externally access. And that's a little cumbersome, but a tradeoff I've decided to make. 
 
-1. Run `minikube addons enable ingress`. Let the command run for about thirty and then check the status of the setup by running `kubectl get pods -n ingress-nginx`. On completion you should see output like this,
+1. Run `minikube addons enable ingress`. Let the command run for about thirty seceonds.
+
+2. Next, validate the status of the setup by running `kubectl get pods -n ingress-nginx`. On completion you should see output like this,
 
 ```
 NAME                                        READY   STATUS      RESTARTS   AGE
@@ -70,9 +69,6 @@ ingress-nginx-admission-create-lh7ff        0/1     Completed   0          44s
 ingress-nginx-admission-patch-v47rs         0/1     Completed   1          44s
 ingress-nginx-controller-7c6974c4d8-s6hnv   1/1     Running     0          44s
 ```
-
-I wrote this how-to on MacOS using the docker driver. Consequently, due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine, which means the Minikube IP is not visible to the host. There are other setups one can explore
-
 
 
 #### Deploy the Service
