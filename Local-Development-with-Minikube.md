@@ -123,3 +123,4 @@ minikube delete --all --purge
 
 * https://minikube.sigs.k8s.io/docs/handbook/
 * [Pushing images to Minikube](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env)
+* [Set up Ingress on Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/)
