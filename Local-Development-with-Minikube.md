@@ -5,7 +5,7 @@ This setup was developed on Apple Silicon running **MacOs Sonoma 14.4.1** using 
 
 #### Resources
 For Minikube itself we'll need,
-
+* Version: >= 1.33.0
 * 2 CPUs or more (default)
 * 4GB of free memory. The default it 2GB.
 * 20GB of free disk space (default)
@@ -87,23 +87,27 @@ The most common way to access the dashboard is by running the command `minikube 
 ```
 sudo bash -c 'echo "127.0.0.1 dashboard.minikube" >> /etc/hosts'
 ```
+3. In terminal window run `minikube tunnel`
 
-3. Lastly, browse to http://dashboard.minikube and et voilà!
+4. Lastly, browse to http://dashboard.minikube and et voilà!
 
 #### Deploy the Service
 
 And finally, what we've all been waiting for. Let's see our service in action on Minikube.
 
-1. From the project root run `terraform -chdir=app/deploy apply -auto-approve`
+1. Run `./gradlew jibBuildDocker;minikube image load ktor-starter-app:latest`. This loads our service image into the Minikube image registry.
 
+2. From the project root run `terraform -chdir=app/deploy apply -auto-approve`
 
-2. Append the hostname of the service to the `/etc/hosts` file by running,
+3. Append the hostname of the service to the `/etc/hosts` file by running,
 
 ```
 sudo bash -c 'echo "127.0.0.1 ktor-starter-app.minikube" >> /etc/hosts'
 ```
 
-3. Lastly, browse to http://ktor-starter-app.minikube and et voilà! You should see "Hello, world!"
+4. If the tunnel isn't already running, go ahead and start it by executing `minikube tunnel`
+
+5. Finally, [browse to the service](http://ktor-starter-app.minikube) and et voilà! You should see "Hello, world!"
 
 
 ## Cleaning Up
