@@ -13,7 +13,7 @@ For Minikube itself we'll need,
 However given everything we'll be doing this is a fairly memory intensive setup. I'd recommend no less than 32GB of RAM. 
 
 
-#### Install Minikube & Terrafrom
+## Setup Minikube & Terrafrom
 We'll be running everything on MiniKube so let's get that installed.
 
 ```
@@ -29,7 +29,7 @@ brew install terraform
 brew install terragrunt
 ```
 
-#### Start Minikube
+### Start Minikube
 
 
 1. Run `make minikube-up`. This command will,
@@ -59,7 +59,7 @@ brew install terragrunt
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
 
-#### Using Ingress to Access the Dashboard
+### Using Ingress to Access the Dashboard
 
 Above we setup the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/) with ngnix which will allow us to access services from the host, outside Minikube, by adding hostnames to `/etc/hosts` and running only `minikube tunnel`. If we don't setup the ingress, we need to run the `minikube service` command for each service we want to externally access. I find the latter more cumbersome so here we setup the hostname and run the tunnel. 
 
@@ -69,7 +69,7 @@ The most common way to access the dashboard is by running the command `minikube 
 2. Run the tunnel with `minikube tunnel`
 3. Lastly, browse to http://dashboard.minikube and et voilà!
 
-#### Deploy the Service
+## Deploy the Service
 
 And finally, what we've all been waiting for. Let's see our service in action on Minikube.
 
