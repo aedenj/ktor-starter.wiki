@@ -1,4 +1,4 @@
-In this how-to we'll deploy the Ktor service to Minikube using Terragrun & Terraform. Furthermore this setup is a useful all-around playground for understanding, developing and operating micro-services against Kubernetes. 
+In this how-to we'll deploy the Ktor service to Minikube using Terragrunt & Terraform. Furthermore this setup is a useful all-around playground for understanding, developing and operating micro-services against Kubernetes. 
 
 ## Pre-requisites
 This setup was developed on Apple Silicon running **MacOs Sonoma 14.4.1** using the docker driver. This choice brings limitations because on [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine, which means the Minikube IP is not visible to the host. Because I prefer convenient hostnames for accessing services via Ingress this requires running `minikube tunnel` and modifying the `/etc/hosts` file. Well'll see this in action below. There are other setups one can explore that eliminate this, but I have yet to do that. 
