@@ -33,10 +33,10 @@ brew install terragrunt
 
 
 1. Run `make minikube-up`. This command will,
-    * Sets up a Minikube cluster meeting the specs.
-    * Enable following addons: `metrics-server, dashboard, default-storageclass, storage-provisioner, ingress`. 
-    * Sets up an ingress for the Kube dashboard at the hostname `dashboard.minikube`. There will be one more step
-      to complete before accessing it by this hostname, which we will complete below. 
+    * Set up a Minikube cluster meeting the specifications above.
+    * Enable the following addons: `metrics-server, dashboard, default-storageclass, storage-provisioner, ingress`. 
+    * Set up an ingress for the Kube dashboard at the hostname `dashboard.minikube`. There will be one more step
+      to complete before accessing it by this hostname, which is explained below.
   
     Once the terraform setup is complete you should see the following lines in the log output, 
 
